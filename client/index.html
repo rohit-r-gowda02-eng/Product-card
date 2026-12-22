@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RACK &amp; SOLE — Explor Trend</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="hero" aria-label="RACK &amp; SOLE Welcome">
+      <!-- Full-width warm brown & dark grey studio sneaker backdrop -->
+      <div class="hero-media" aria-hidden="true">
+        <img
+          id="hero-image"
+          src="/images/hero-sneakers.jpg"
+          alt="Black, cream-white, and muted red Italian leather sneakers"
+          class="hero-img"
+        />
+        <div class="hero-vignette"></div>
+        <div class="hero-floor-blend"></div>
+      </div>
+
+      <!-- Centered Editorial Content -->
+      <section class="hero-content">
+        <h1 id="hero-heading" class="hero-title">Explor Trend</h1>
+
+        <p id="hero-desc" class="hero-description">
+          Modern color-blocking meets classic Italian craftsmanship.<br />
+          The St. James is now available in 3 versatile heights.
+        </p>
+
+        <a
+          id="shop-cta"
+          href="/store.html#store"
+          class="hero-cta"
+          aria-label="Click Below to Shop and enter RACK &amp; SOLE store"
+        >
+          <span>Click Below to Shop</span>
+          <span class="cta-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+
+        <!-- Three Slider Indicators -->
+        <div class="hero-dots" role="tablist" aria-label="Hero slides">
+          <button
+            type="button"
+            class="dot is-active"
+            data-slide="0"
+            aria-label="Slide 1: Explor Trend"
+            aria-selected="true"
+            role="tab"
+          ></button>
+          <button
+            type="button"
+            class="dot"
+            data-slide="1"
+            aria-label="Slide 2: The St. James Low"
+            aria-selected="false"
+            role="tab"
+          ></button>
+          <button
+            type="button"
+            class="dot"
+            data-slide="2"
+            aria-label="Slide 3: Artisan Heritage"
+            aria-selected="false"
+            role="tab"
+          ></button>
+        </div>
+      </section>
+    </main>
+
+    <script src="/script.js" defer></script>
+  </body>
+</html>

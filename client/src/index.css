@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-cream: #F6F1E7;
+  --bg-beige: #E3DACB;
+  --floor-taupe: #8C8272;
+  --ink: #1A1612;
+  --brick: #B3261E;
+  --gold: #D4A24C;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #1A1612;
+}
+
+/* Boutique wall background */
+.boutique-wall-bg {
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 42%, rgba(255, 252, 246, 0.72) 0%, rgba(246, 241, 231, 0.25) 55%, transparent 100%),
+    linear-gradient(180deg, #F6F1E7 0%, #EFE8DA 45%, #E3DACB 85%, #8C8272 85%, #7E7465 100%);
+}
+
+/* Infinite announcement marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 30s linear infinite;
+  will-change: transform;
+}
+
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Gentle idle swing for Deal of the Day */
+@keyframes gentle-swing {
+  0%, 100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.2deg);
+  }
+}
+
+.swing-idle {
+  transform-origin: top center;
+  animation: gentle-swing 5.5s ease-in-out infinite;
+}
+
+/* Gentle hanger sway on hover */
+@keyframes hanger-sway {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(2.4deg); }
+  55% { transform: rotate(-1.8deg); }
+  80% { transform: rotate(0.9deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.hover-sway:hover .sway-target {
+  transform-origin: top center;
+  animation: hanger-sway 0.9s ease-out;
+}
+
+/* Shake animation for missing size */
+@keyframes btn-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.animate-shake {
+  animation: btn-shake 0.36s ease-in-out;
+}
+
+/* Hide scrollbars cleanly */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Accessible focus ring (warm ink/gold, never blue) */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #1A1612;
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .swing-idle,
+  .hover-sway:hover .sway-target {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
